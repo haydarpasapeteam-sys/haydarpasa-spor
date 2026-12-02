@@ -31,6 +31,9 @@ content:
           - name: form_linki
             label: "Form Linki"
             type: string
+          - name: form_etiketi
+            label: "Form Butonu Yazısı (boş bırakılırsa: Başvuru / Form)"
+            type: string
           - name: belge_linki
             label: "Belge Linki"
             type: string
