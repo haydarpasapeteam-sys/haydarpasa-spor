@@ -544,7 +544,7 @@
     }
 
     function butonlar(item) {
-      const form = item.form_linki ? `<a href="${esc(item.form_linki)}" target="_blank" rel="noopener" class="dugme dugme-kirmizi">Başvuru / Form</a>` : '';
+      const form = item.form_linki ? `<a href="${esc(item.form_linki)}" target="_blank" rel="noopener" class="dugme dugme-kirmizi">${esc(item.form_etiketi || 'Başvuru / Form')}</a>` : '';
       const belge = item.belge_linki ? `<a href="${esc(item.belge_linki)}" target="_blank" rel="noopener" class="dugme dugme-koyu">Veli İzin Belgesi</a>` : '';
       return form + belge;
     }
