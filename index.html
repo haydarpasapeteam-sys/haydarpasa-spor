@@ -24,6 +24,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css?v=2">
   <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    /* Yeni düzen: menü, ana sayfa girişi, duyuru ızgarası */
+    .menu { justify-content: space-between; gap: 2px; }
+    .menu button { padding: 9px 12px; }
+    .menu .ikon-k { display: none; }
+    .menu-ac { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #fff; color: var(--kirmizi); font-weight: 800; font-size: 14px; }
+    @media (max-width: 999px) {
+      .donem { display: none; }
+      .menu-ac { display: inline-flex; }
+      .menu { display: none; padding-bottom: 14px; }
+      .menu.acik { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+      .menu button { min-height: 46px; background: rgba(0,0,0,.16); font-size: 13px; }
+      .menu .ikon-k { display: block; }
+    }
+    .kahraman { display: grid; background: var(--kirmizi); color: #fff; border-radius: 22px; overflow: hidden; }
+    .kahraman-yazi { padding: clamp(26px, 5vw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+    .kahraman h1 { font-size: clamp(30px, 4.4vw, 48px); font-weight: 800; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
+    .kahraman p { font-size: 16.5px; max-width: 46ch; }
+    .kahraman .dugme-grup { margin-top: 8px; }
+    .kahraman img { width: 100%; height: 100%; max-height: 420px; object-fit: cover; object-position: 50% 60%; }
+    @media (min-width: 860px) { .kahraman { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 859px) { .kahraman img { max-height: 230px; } }
+    .dugme-beyaz { background: #fff; color: var(--kirmizi); }
+    .dugme-saydam { border: 1.5px solid rgba(255,255,255,.75); color: #fff; }
+    .dugme-saydam:hover { background: rgba(255,255,255,.14); }
+    .ara-baslik { margin: 34px 0 14px; }
+    .ara-baslik h3 { font-size: 20px; }
+    .dar { max-width: 860px; }
+    .duyuru-izgara { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    .duyuru-izgara .duyuru { width: auto; }
+    @media (min-width: 860px) { .duyuru-izgara.uc { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 599px) {
+      .duyuru-izgara { grid-template-columns: 1fr; }
+      .duyuru-izgara .duyuru-gorsel { aspect-ratio: 16 / 11; }
+    }
+    .bos { color: var(--gri); }
+    .alt ul.iki-sutun { grid-template-columns: 1fr 1fr; }
+  </style>
 </head>
 <body>
 
@@ -39,13 +77,17 @@
           </span>
         </button>
         <span class="donem">2026 - 2027 Dönemi</span>
+        <button type="button" class="menu-ac" id="menuAc" aria-controls="anaMenu" aria-expanded="false" onclick="menuDegistir()"><i data-lucide="menu" class="ikon"></i>Menü</button>
       </div>
-      <nav class="menu" role="tablist" aria-label="Site bölümleri">
+      <nav class="menu" id="anaMenu" role="tablist" aria-label="Site bölümleri">
         <button role="tab" id="btn-anasayfa" aria-controls="tab-anasayfa" aria-selected="true" onclick="showTab('anasayfa')"><i data-lucide="home" class="ikon-k"></i>ANA SAYFA</button>
-        <button role="tab" id="btn-rehber" aria-controls="tab-rehber" aria-selected="false" onclick="showTab('rehber')"><i data-lucide="book-open" class="ikon-k"></i>EĞİTİM &amp; REHBER</button>
-        <button role="tab" id="btn-kurumsal" aria-controls="tab-kurumsal" aria-selected="false" onclick="showTab('kurumsal')"><i data-lucide="landmark" class="ikon-k"></i>KURUMSAL</button>
+        <button role="tab" id="btn-duyurular" aria-controls="tab-duyurular" aria-selected="false" onclick="showTab('duyurular')"><i data-lucide="bell-ring" class="ikon-k"></i>DUYURULAR</button>
+        <button role="tab" id="btn-turnuva" aria-controls="tab-turnuva" aria-selected="false" onclick="showTab('turnuva')"><i data-lucide="table-2" class="ikon-k"></i>TURNUVA</button>
         <button role="tab" id="btn-takimlar" aria-controls="tab-takimlar" aria-selected="false" onclick="showTab('takimlar')"><i data-lucide="trophy" class="ikon-k"></i>TAKIMLAR</button>
+        <button role="tab" id="btn-evraklar" aria-controls="tab-evraklar" aria-selected="false" onclick="showTab('evraklar')"><i data-lucide="file-text" class="ikon-k"></i>EVRAKLAR</button>
+        <button role="tab" id="btn-rehber" aria-controls="tab-rehber" aria-selected="false" onclick="showTab('rehber')"><i data-lucide="book-open" class="ikon-k"></i>EĞİTİM &amp; REHBER</button>
         <button role="tab" id="btn-sporfest" aria-controls="tab-sporfest" aria-selected="false" onclick="showTab('sporfest')"><i data-lucide="flame" class="ikon-k"></i>SPORFEST</button>
+        <button role="tab" id="btn-kurumsal" aria-controls="tab-kurumsal" aria-selected="false" onclick="showTab('kurumsal')"><i data-lucide="landmark" class="ikon-k"></i>KURUMSAL</button>
         <button role="tab" id="btn-iletisim" aria-controls="tab-iletisim" aria-selected="false" onclick="showTab('iletisim')"><i data-lucide="mail" class="ikon-k"></i>İLETİŞİM</button>
       </nav>
     </div>
@@ -56,52 +98,50 @@
 
       <!-- ===================== 1. ANA SAYFA ===================== -->
       <div id="tab-anasayfa" class="sekme aktif" role="tabpanel" aria-labelledby="btn-anasayfa">
-        <h1 class="gizli-baslik">Haydarpaşa Lisesi Beden Eğitimi ve Spor Bölümü</h1>
-
-        <section class="afis-kart">
-          <picture><source srcset="buyuk/anasayfa.webp" type="image/webp"><img src="anasayfa.png" alt="Haydarpaşa Lisesi Beden Eğitimi ve Spor Bölümü: Güç, Disiplin ve Takım Ruhu. Branşlarımız ve eğitim yaklaşımımız." width="1366" height="1536" fetchpriority="high" /></picture>
+        <section class="kahraman">
+          <div class="kahraman-yazi">
+            <h1>Güç, Disiplin ve Takım Ruhu</h1>
+            <p>Öğrencilerimizin fiziksel gelişimini, spor kültürünü ve hareket bilimini temele alan çağdaş bir eğitim anlayışı sunuyoruz.</p>
+            <div class="dugme-grup">
+              <a href="#duyurular" class="dugme dugme-beyaz">Duyuruları gör</a>
+              <a href="#turnuva" class="dugme dugme-saydam">Fikstür ve sonuçlar</a>
+            </div>
+          </div>
+          <img src="gorseller/kurumsal/vizyon-3.webp" alt="Maç öncesi birbirine sarılan okul takımı" width="1556" height="1037" fetchpriority="high">
         </section>
 
         <!-- HIZLI ERİŞİM -->
         <section aria-labelledby="hizli-baslik">
-          <div class="bolum-baslik"><div><span class="ust-yazi">Kısa yollar</span><h2 id="hizli-baslik">Hızlı Erişim</h2></div></div>
+          <div class="bolum-baslik"><div><h2 id="hizli-baslik">Hızlı Erişim</h2></div></div>
           <div class="hizli">
-            <a href="#duyurular"><span class="rozet-ikon"><i data-lucide="bell-ring" class="ikon"></i></span><strong>Duyurular</strong><span class="alt-yazi">Seçmeler ve turnuvalar</span></a>
             <a href="#evraklar"><span class="rozet-ikon"><i data-lucide="file-signature" class="ikon"></i></span><strong>Veli İzin Belgeleri</strong><span class="alt-yazi">Zorunlu evraklar</span></a>
             <a href="https://forms.gle/afHY8jvaj9GwxfAi7" target="_blank" rel="noopener"><span class="rozet-ikon"><i data-lucide="upload-cloud" class="ikon"></i></span><strong>Performans Ödevi</strong><span class="alt-yazi">Ödevini yükle</span></a>
-            <a href="#sonuclar"><span class="rozet-ikon"><i data-lucide="table-2" class="ikon"></i></span><strong>Fikstür ve Sonuçlar</strong><span class="alt-yazi">Canlı turnuva tablosu</span></a>
-            <button type="button" onclick="showTab('takimlar')"><span class="rozet-ikon"><i data-lucide="trophy" class="ikon"></i></span><strong>Okul Takımları</strong><span class="alt-yazi">2025-2026 ve 2026-2027</span></button>
+            <a href="#turnuva"><span class="rozet-ikon"><i data-lucide="table-2" class="ikon"></i></span><strong>Fikstür ve Sonuçlar</strong><span class="alt-yazi">Canlı turnuva tablosu</span></a>
+            <a href="#antrenman"><span class="rozet-ikon"><i data-lucide="calendar-clock" class="ikon"></i></span><strong>Antrenman Günleri</strong><span class="alt-yazi">Program ve öğretmenler</span></a>
+            <a href="#takimlar"><span class="rozet-ikon"><i data-lucide="trophy" class="ikon"></i></span><strong>Okul Takımları</strong><span class="alt-yazi">Sezon sezon takımlar</span></a>
             <a href="https://linktr.ee/haydarpasabedenegitimivespor" target="_blank" rel="noopener"><span class="rozet-ikon"><i data-lucide="link" class="ikon"></i></span><strong>Tüm Formlar</strong><span class="alt-yazi">Linktree</span></a>
           </div>
         </section>
 
-        <!-- DUYURULAR PANOSU -->
-        <section id="duyurular" aria-labelledby="duyuru-baslik">
+        <!-- SON DUYURULAR (duyurular.json içindeki en yeni 3 duyuru, kendiliğinden gelir) -->
+        <section aria-labelledby="son-baslik">
           <div class="bolum-baslik">
-            <div>
-              <span class="ust-yazi">Güncel</span>
-              <h2 id="duyuru-baslik">Duyurular Panosu</h2>
-              <p>Takım seçmeleri, sonuçlar ve turnuvalar. Afişi büyütmek için üzerine dokunun.</p>
-            </div>
-            <div class="serit-kontrol">
-              <button type="button" class="ikon-dugme" id="duraklatBtn" onclick="toggleAutoScroll()" aria-label="Kaydırmayı duraklat" aria-pressed="false"><i data-lucide="pause" class="ikon-k"></i></button>
-              <button type="button" class="ikon-dugme" onclick="scrollCards('left')" aria-label="Geri"><i data-lucide="chevron-left" class="ikon-k"></i></button>
-              <button type="button" class="ikon-dugme" onclick="scrollCards('right')" aria-label="İleri"><i data-lucide="chevron-right" class="ikon-k"></i></button>
-            </div>
+            <div><h2 id="son-baslik">Son Duyurular</h2></div>
+            <a href="#duyurular" class="dugme dugme-cizgi">Tüm duyurular</a>
           </div>
-          <div id="duyuruContainer" class="serit"></div>
+          <div id="sonDuyurular" class="duyuru-izgara uc"></div>
         </section>
+      </div>
 
-        <!-- BRANŞ DUYURULARI VE ANTRENMAN PROGRAMI -->
-        <section aria-labelledby="program-baslik">
-          <div class="bolum-baslik">
-            <div>
-              <span class="ust-yazi">Haftalık program</span>
-              <h2 id="program-baslik">Branş Duyuruları ve Antrenman Programı</h2>
-              <p>Voleybol ve futsal duyuruları, haftalık antrenman günleri ve branş sorumlu öğretmenleri.</p>
-            </div>
-          </div>
-          <div class="izgara iz-3">
+      <!-- ===================== DUYURULAR ===================== -->
+      <div id="tab-duyurular" class="sekme" role="tabpanel" aria-labelledby="btn-duyurular">
+        <section aria-labelledby="duyuru-baslik">
+          <div class="bolum-baslik"><div><h2 id="duyuru-baslik">Güncel Duyurular</h2><p>Afişi büyütmek için üzerine dokunun.</p></div></div>
+          <div id="guncelDuyurular" class="duyuru-izgara"></div>
+        </section>
+        <section aria-labelledby="brans-duyuru-baslik">
+          <div class="bolum-baslik"><div><h2 id="brans-duyuru-baslik">Branş Duyuruları</h2></div></div>
+          <div class="izgara iz-2">
             <article class="gomulu">
               <div class="gomulu-ust">
                 <h3><i data-lucide="volleyball" class="ikon"></i><span>Voleybol Duyuruları</span></h3>
@@ -116,18 +156,18 @@
               </div>
               <div class="oran-16-9"><iframe title="Futsal Duyuruları" loading="lazy" src="https://www.canva.com/design/DAHWAiKceMM/2gsHrKzP-ie6Cd9LBlMcQA/view?embed" allowfullscreen allow="fullscreen"></iframe></div>
             </article>
-            <article class="gomulu">
-              <div class="gomulu-ust">
-                <h3><i data-lucide="calendar-clock" class="ikon"></i><span>Antrenman ve Sorumlu Öğretmen Günleri</span></h3>
-                <a class="tam-ekran" href="https://www.canva.com/design/DAHW4RLog-A/213yLZcGNGnrEwJ6s3YuHQ/view" target="_blank" rel="noopener">Tam ekran <i data-lucide="external-link" class="ikon-k"></i></a>
-              </div>
-              <div class="oran-16-9"><iframe title="Antrenman ve Sorumlu Öğretmen Günleri" loading="lazy" src="https://www.canva.com/design/DAHW4RLog-A/213yLZcGNGnrEwJ6s3YuHQ/view?embed" allowfullscreen allow="fullscreen"></iframe></div>
-            </article>
           </div>
         </section>
+        <section id="gecmisBolum" aria-labelledby="gecmis-baslik">
+          <div class="bolum-baslik"><div><h2 id="gecmis-baslik">Geçmiş Duyurular</h2><p>Tarihi geçen seçmeler, sonuçlar ve turnuvalar.</p></div></div>
+          <div id="gecmisDuyurular" class="duyuru-izgara"></div>
+        </section>
+      </div>
 
+      <!-- ===================== TURNUVA ===================== -->
+      <div id="tab-turnuva" class="sekme" role="tabpanel" aria-labelledby="btn-turnuva">
         <!-- FİKSTÜR VE SONUÇLAR -->
-        <section id="sonuclar" aria-labelledby="sonuc-baslik">
+        <section aria-labelledby="sonuc-baslik">
           <div class="bolum-baslik">
             <div>
               <span class="ust-yazi">Canlı tablo</span>
@@ -140,9 +180,12 @@
             <div class="tablo-kutu"><iframe title="Turnuva fikstürü ve sonuçları" loading="lazy" src="https://docs.google.com/spreadsheets/d/1Vb1rNuEPVsCMdGh08lOxLfPwMLx8DNQKZFZzAs5qP5Y/preview" allowfullscreen></iframe></div>
           </div>
         </section>
+      </div>
 
+      <!-- ===================== EVRAKLAR ===================== -->
+      <div id="tab-evraklar" class="sekme" role="tabpanel" aria-labelledby="btn-evraklar">
         <!-- EVRAKLAR -->
-        <section id="evraklar" aria-labelledby="evrak-baslik">
+        <section aria-labelledby="evrak-baslik">
           <div class="bolum-baslik">
             <div>
               <span class="ust-yazi">2026 - 2027 Eğitim Dönemi</span>
@@ -160,7 +203,8 @@
             <a href="https://forms.gle/afHY8jvaj9GwxfAi7" target="_blank" rel="noopener" class="dugme dugme-kirmizi"><i data-lucide="send" class="ikon-k"></i>Ödevini Yükle / Formu Aç</a>
           </div>
 
-          <div class="izgara iz-4" style="margin-top:18px">
+          <div class="bolum-baslik ara-baslik"><div><h3>Zorunlu evraklar</h3></div></div>
+          <div class="izgara iz-4">
             <article class="kart evrak">
               <div class="evrak-ust"><span class="evrak-ikon"><i data-lucide="building-2" class="ikon"></i></span><span class="evrak-no">Zorunlu evrak 1</span></div>
               <h3>Tesis, Havuz ve Malzeme Kullanım Taahhütnamesi</h3>
@@ -187,7 +231,8 @@
             </article>
           </div>
 
-          <div class="izgara iz-3" style="margin-top:18px">
+          <div class="bolum-baslik ara-baslik"><div><h3>Portfolyo ve güvenlik belgeleri</h3></div></div>
+          <div class="izgara iz-3">
             <article class="kart evrak">
               <div class="evrak-ust"><span class="evrak-ikon"><i data-lucide="clipboard-list" class="ikon"></i></span><span class="evrak-no">E-Portfolyo 1</span></div>
               <h3>Öğrenci E-Portfolyo Detaylı Formu</h3>
@@ -210,7 +255,7 @@
 
           <div class="kart kart-ic" style="margin-top:18px">
             <div class="qr-kutu">
-              <div class="qr"><picture><source srcset="buyuk/haydarpasabedenegitimivespor.webp" type="image/webp"><img src="haydarpasabedenegitimivespor.png" alt="Tüm formlara ulaşmak için QR kod" width="1000" height="1000" loading="lazy"></picture></div>
+              <div class="qr"><img src="haydarpasabedenegitimivespor.png" alt="Tüm formlara ulaşmak için QR kod" width="1000" height="1000" loading="lazy"></div>
               <div style="flex:1">
                 <span class="ust-yazi">Mobil hızlı başvuru</span>
                 <h3 style="font-size:17px;font-weight:800">Tüm formlar tek ekranda</h3>
@@ -323,6 +368,18 @@
 
       <!-- ===================== 4. TAKIMLAR ===================== -->
       <div id="tab-takimlar" class="sekme" role="tabpanel" aria-labelledby="btn-takimlar">
+        <section id="antrenman" aria-labelledby="antrenman-baslik">
+          <div class="bolum-baslik"><div><span class="ust-yazi">Haftalık program</span><h2 id="antrenman-baslik">Antrenman Günleri ve Sorumlu Öğretmenler</h2></div></div>
+          <div class="dar">
+            <article class="gomulu">
+              <div class="gomulu-ust">
+                <h3><i data-lucide="calendar-clock" class="ikon"></i><span>Antrenman ve Sorumlu Öğretmen Günleri</span></h3>
+                <a class="tam-ekran" href="https://www.canva.com/design/DAHW4RLog-A/213yLZcGNGnrEwJ6s3YuHQ/view" target="_blank" rel="noopener">Tam ekran <i data-lucide="external-link" class="ikon-k"></i></a>
+              </div>
+              <div class="oran-16-9"><iframe title="Antrenman ve Sorumlu Öğretmen Günleri" loading="lazy" src="https://www.canva.com/design/DAHW4RLog-A/213yLZcGNGnrEwJ6s3YuHQ/view?embed" allowfullscreen allow="fullscreen"></iframe></div>
+            </article>
+          </div>
+        </section>
         <section aria-labelledby="takim-baslik">
           <div class="bolum-baslik"><div><span class="ust-yazi">Okul takımlarımız</span><h2 id="takim-baslik">Takımlarımız</h2><p>Her sezonun takım tanıtımları. Sunumu büyütmek için "Tam ekran" bağlantısını kullanın.</p></div></div>
           <div class="izgara iz-2">
@@ -417,12 +474,15 @@
         </div>
         <nav aria-label="Alt menü">
           <h2>Sayfalar</h2>
-          <ul>
+          <ul class="iki-sutun">
             <li><button type="button" class="baglanti" onclick="showTab('anasayfa')">Ana Sayfa</button></li>
-            <li><button type="button" class="baglanti" onclick="showTab('rehber')">Eğitim &amp; Rehber</button></li>
-            <li><button type="button" class="baglanti" onclick="showTab('kurumsal')">Kurumsal</button></li>
+            <li><button type="button" class="baglanti" onclick="showTab('duyurular')">Duyurular</button></li>
+            <li><button type="button" class="baglanti" onclick="showTab('turnuva')">Turnuva</button></li>
             <li><button type="button" class="baglanti" onclick="showTab('takimlar')">Takımlar</button></li>
+            <li><button type="button" class="baglanti" onclick="showTab('evraklar')">Evraklar</button></li>
+            <li><button type="button" class="baglanti" onclick="showTab('rehber')">Eğitim &amp; Rehber</button></li>
             <li><button type="button" class="baglanti" onclick="showTab('sporfest')">SporFest</button></li>
+            <li><button type="button" class="baglanti" onclick="showTab('kurumsal')">Kurumsal</button></li>
             <li><button type="button" class="baglanti" onclick="showTab('iletisim')">İletişim</button></li>
           </ul>
         </nav>
@@ -463,13 +523,16 @@
   <script>
     // ---------- Yedek duyuru listesi (duyurular.json okunamazsa gösterilir) ----------
     const anaDuyurular = [
-      { baslik: "Dart Okul Takımı", kategori: "TAKIM SEÇİMİ", tarih_saat: "Aktif Kayıt", aciklama: "Odaklan, dikkatini güçlendir, takımın bir parçası ol! Dart takımına katılmak isteyen öğrencilerimiz katılım formunu doldurabilir.", resim: "darttakimi.png", form_linki: "https://forms.gle/e2Di4kLnwMNpFSzj7", belge_linki: "turnuva_izin.html" },
-      { baslik: "Basketbol Kız Okul Takımı", kategori: "SEÇMELER", tarih_saat: "1 Eki • Öğle Arası", aciklama: "Tüm sınıf düzeyindeki öğrencilerimiz seçmelere davetlidir. Spor salonunda buluşuyoruz. Katılacak öğrenciler veli izin dilekçesini unutmamalıdır.", resim: "kizbasketbol.png", belge_linki: "turnuva_izin.html" },
-      { baslik: "Kız Voleybol Takımı", kategori: "SEÇMELER", tarih_saat: "2 Eki • 12.00", aciklama: "Bir Takım Daha Fazlasıdır — Tüm öğrencileri bekliyoruz.", resim: "afis_kizvoleybol.png", form_linki: "https://docs.google.com/forms/d/e/1FAIpQLSc4DfWhC0wkvuSSyG5kll6HMdy8Nykycv7qy4NYp2p2CXSrWg/viewform?usp=header", belge_linki: "turnuva_izin.html" },
-      { baslik: "Erkek Voleybol Takımı Seçmeleri", kategori: "SEÇMELER", tarih_saat: "1 Eki • 12.00", aciklama: "Takım ruhuyla daha güçlüyüz! Spor salonundaki erkek voleybol takımı seçmeleri için spor kıyafetleriniz ve veli izin belgenizle hazır bulununuz.", resim: "erkekvoleybol.png", form_linki: "https://docs.google.com/forms/d/e/1FAIpQLScykpm39nLL4BJODWtwRbSNh0yAHsZNr7RJEVoOpPdDJ1vYeg/viewform?usp=header", belge_linki: "turnuva_izin.html" },
-      { baslik: "Pickleball Takım Seçimi", kategori: "SEÇMELER", tarih_saat: "30 Eyl • 12.00", aciklama: "Tenis kortunda buluşuyoruz. Enerji ve takım ruhu için sen de katıl!", resim: "pickleball-1.png", form_linki: "https://docs.google.com/forms/d/e/1FAIpQLScykpm39nLL4BJODWtwRbSNh0yAHsZNr7RJEVoOpPdDJ1vYeg/viewform?usp=header", belge_linki: "turnuva_izin.html" },
-      { baslik: "Futsal Erkek Takımı Seçmeleri", kategori: "SEÇMELER", tarih_saat: "29 Eyl • 12.00", aciklama: "Sen de takımda yerini al! Spor salonunda yapılacak futsal takımı seçmelerine uygun spor kıyafeti ve veli izin belgesi ile katılabilirsiniz.", resim: "afis_futsal.png", form_linki: "https://docs.google.com/forms/d/e/1FAIpQLScykpm39nLL4BJODWtwRbSNh0yAHsZNr7RJEVoOpPdDJ1vYeg/viewform?usp=header", belge_linki: "turnuva_izin.html" },
-      { baslik: "Masa Tenisi Turnuvası", kategori: "TURNUVA", tarih_saat: "29 Eyl • 12.00", aciklama: "Masa tenisi salonunda buluşuyoruz. Haydi Haydarpaşa, masada buluşalım!", resim: "masatenisi_afis.png", form_linki: "https://docs.google.com/forms/d/e/1FAIpQLScykpm39nLL4BJODWtwRbSNh0yAHsZNr7RJEVoOpPdDJ1vYeg/viewform?usp=header", belge_linki: "turnuva_izin.html" }
+      {"baslik": "Geleneksel Voleybol Turnuvası Hakkında", "kategori": "DUYURU", "tarih_saat": "23.Kasım.2026", "aciklama": "Takım listelerini Canva link üzerinden kolayca yapabilirsiniz.", "resim": "All Star voleybol turnuvası okul afişi.png", "form_linki": "https://canva.link/72v8thzjg723dau", "belge_linki": "turnuva_izin.html"},
+      {"baslik": "Dart Okul Takımı", "kategori": "TAKIM SEÇİMİ", "tarih_saat": "Aktif Kayıt", "aciklama": "Odaklan, dikkatini güçlendir, takımın bir parçası ol! Dart takımına katılmak isteyen öğrencilerimiz formu doldurabilir.", "resim": "darttakimi.png", "form_linki": "https://forms.gle/e2Di4kLnwMNpFSzj7", "belge_linki": "turnuva_izin.html"},
+      {"baslik": "Basketbol Kız Okul Takımı", "kategori": "SEÇMELER", "tarih_saat": "1 Eki • Öğle Arası", "aciklama": "Tüm sınıf düzeyindeki öğrencilerimiz seçmelere davetlidir. Spor salonunda buluşuyoruz. Katılacak öğrenciler veli izin dilekçesini unutmamalıdır.", "resim": "kizbasketbol.png", "belge_linki": "turnuva_izin.html"},
+      {"baslik": "Kız Voleybol Takımı", "kategori": "SEÇMELER", "tarih_saat": "2 Eki • 12.00", "aciklama": "Bir Takım Daha Fazlasıdır — Tüm öğrencileri bekliyoruz.", "resim": "afis_kizvoleybol.png", "form_linki": "https://forms.gle/QHiPKXhig23GUAdf9", "belge_linki": "turnuva_izin.html"},
+      {"baslik": "Erkek Voleybol Takımı Seçmeleri", "kategori": "SEÇMELER", "tarih_saat": "1 Eki • 12.00", "aciklama": "Takım ruhuyla daha güçlüyüz! Spor salonundaki erkek voleybol takımı seçmeleri için spor kıyafetleriniz ve veli izin belgenizle hazır bulununuz.", "resim": "erkekvoleybol.png", "form_linki": "https://forms.gle/E27WJrfSgJnc2A54A", "belge_linki": "turnuva_izin.html"},
+      {"baslik": "Pickleball Takım Seçimi", "kategori": "SEÇMELER", "tarih_saat": "30 Eyl • 12.00", "aciklama": "Tenis kortunda buluşuyoruz. Enerji ve takım ruhu için sen de katıl!", "resim": "pickleball-1.png", "form_linki": "https://forms.gle/67TLKQt7mRCTsUGn9", "belge_linki": "turnuva_izin.html"},
+      {"baslik": "Futsal Erkek Takımı Seçmeleri", "kategori": "SEÇMELER", "tarih_saat": "29 Eyl • 12.00", "aciklama": "Sen de takımda yerini al! Spor salonunda yapılacak futsal takımı seçmelerine uygun spor kıyafeti ve veli izin belgesi ile katılabilirsiniz.", "resim": "afis_futsal.png", "form_linki": "https://docs.google.com/forms/d/e/1FAIpQLScykpm39nLL4BJODWtwRbSNh0yAHsZNr7RJEVoOpPdDJ1vYeg/viewform?usp=header", "belge_linki": "turnuva_izin.html"},
+      {"baslik": "Masa Tenisi Turnuvası", "kategori": "TURNUVA", "tarih_saat": "29 Eyl • 12.00", "aciklama": "Masa tenisi salonunda buluşuyoruz. Haydi Haydarpaşa, masada buluşalım!", "resim": "masatenisi_afis.png", "form_linki": "https://forms.gle/hkn6HZ6F7iQhzgsd9", "belge_linki": "turnuva_izin.html"},
+      {"baslik": "Dart Takımı Seçme Sonuçları", "kategori": "SEÇMELER", "tarih_saat": "4 Ekim 2026", "aciklama": "Okulumuz Dart Takımı seçmeleri tamamlanmış olup, takıma seçilen öğrencilerimiz belirlenmiştir.", "resim": "images/Haydarpaşa Lisesi Dart Takımı Seçmeleri.png"},
+      {"baslik": "Geleneksel All Star Voleybol Hakem Görev İstekleri.", "kategori": "Turnuva", "tarih_saat": "23.11.2026 Pazartesi", "aciklama": "Maç heyecanına ortak olmak isteyen öğrencilerimizi bekliyoruz.", "resim": "images/Hakem Çağrısı voleybol duyuru afişi.png", "form_linki": "https://forms.gle/sy4JztknHEbQgfTd9"}
     ];
 
     // ---------- Rehber galerileri ----------
@@ -501,46 +564,52 @@
     function ikonlariCiz() { if (window.lucide) lucide.createIcons(); }
 
     // ---------- Sekmeler (adres çubuğunda #takimlar gibi bağlantılarla da açılır) ----------
-    const SEKMELER = ['anasayfa', 'rehber', 'kurumsal', 'takimlar', 'sporfest', 'iletisim'];
-    function showTab(ad, kaydirma) {
-      if (!SEKMELER.includes(ad)) ad = 'anasayfa';
+    const SEKMELER = ['anasayfa', 'duyurular', 'turnuva', 'takimlar', 'evraklar', 'rehber', 'sporfest', 'kurumsal', 'iletisim'];
+    const ESKI_ADRES = { sonuclar: 'turnuva' }; // önceki sitede paylaşılmış bağlantılar çalışmaya devam etsin
+    function sekmeAc(ad) {
       SEKMELER.forEach(s => {
         document.getElementById('tab-' + s).classList.toggle('aktif', s === ad);
         document.getElementById('btn-' + s).setAttribute('aria-selected', s === ad ? 'true' : 'false');
       });
-      if (location.hash !== '#' + ad && ad !== 'anasayfa') history.replaceState(null, '', '#' + ad);
-      if (ad === 'anasayfa' && SEKMELER.includes(location.hash.slice(1))) history.replaceState(null, '', location.pathname + location.search);
-      if (kaydirma !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
+      menuDegistir(false);
       ikonlariCiz();
     }
-    // Ana sayfadaki #duyurular, #evraklar gibi bağlantılar: önce ana sayfayı aç, sonra bölüme git
+    // Adresteki #... kısmına göre doğru sayfayı (ve varsa sayfa içindeki bölümü) açar
+    function adreseGit(hash) {
+      const h = ESKI_ADRES[hash] || hash;
+      if (SEKMELER.includes(h)) { sekmeAc(h); window.scrollTo(0, 0); return; }
+      const el = h && document.getElementById(h);
+      const sekme = el && el.closest('.sekme');
+      if (!sekme) { sekmeAc('anasayfa'); window.scrollTo(0, 0); return; }
+      sekmeAc(sekme.id.slice(4));
+      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - document.querySelector('.ust').offsetHeight - 16);
+    }
+    function showTab(ad) {
+      const adres = ad === 'anasayfa' ? location.pathname + location.search : '#' + ad;
+      if (location.hash.slice(1) !== (ad === 'anasayfa' ? '' : ad)) history.pushState(null, '', adres);
+      adreseGit(ad);
+    }
+    function menuDegistir(ac) {
+      const m = document.getElementById('anaMenu'), b = document.getElementById('menuAc');
+      const acik = typeof ac === 'boolean' ? ac : !m.classList.contains('acik');
+      m.classList.toggle('acik', acik);
+      b.setAttribute('aria-expanded', acik ? 'true' : 'false');
+    }
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]');
       if (!a) return;
-      const hedef = a.getAttribute('href').slice(1);
-      if (SEKMELER.includes(hedef)) { e.preventDefault(); showTab(hedef); return; }
-      const el = document.getElementById(hedef);
-      if (el) {
-        e.preventDefault();
-        showTab('anasayfa', false);
-        const ustYukseklik = document.querySelector('.ust').offsetHeight + 12;
-        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - ustYukseklik, behavior: 'smooth' });
-      }
+      e.preventDefault();
+      showTab(a.getAttribute('href').slice(1));
     });
 
-    // ---------- Duyuru şeridi ----------
-    function scrollCards(yon) {
-      const c = document.getElementById('duyuruContainer');
-      if (c) c.scrollBy({ left: yon === 'left' ? -300 : 300, behavior: 'smooth' });
-    }
-
+    // ---------- Duyurular ----------
     function gorselYolu(klasor, resim) {
       return encodeURI(klasor + '/' + resim.replace(/\.[^./]+$/, '') + '.webp');
     }
     function gorselHata(img) {
       const asil = img.dataset.asil;
       if (asil && img.dataset.deneme !== '1') { img.dataset.deneme = '1'; img.src = asil; }
-      else { img.onerror = null; img.src = 'buyuk/anasayfa.webp'; }
+      else { img.onerror = null; img.src = 'logo.jpg'; }
     }
 
     function butonlar(item) {
@@ -549,19 +618,26 @@
       return form + belge;
     }
 
+    // "23.11.2026", "23 Kasım 2026" veya "1 Eki • 12.00" gibi yazılan tarihi okur; okunamazsa null
+    const AYLAR = ['oca', 'şub', 'mar', 'nis', 'may', 'haz', 'tem', 'ağu', 'eyl', 'eki', 'kas', 'ara'];
+    function tarihOku(yazi) {
+      const m = String(yazi || '').toLocaleLowerCase('tr').match(/(\d{1,2})[.\/\s]+(\d{1,2}(?!\d)|[a-zçğıöşü]{3,})(?:[.\/\s]+(\d{4}))?/);
+      if (!m) return null;
+      const ay = /^\d/.test(m[2]) ? Number(m[2]) - 1 : AYLAR.indexOf(m[2].slice(0, 3));
+      if (ay < 0 || ay > 11) return null;
+      const donem = Number((document.querySelector('.donem').textContent.match(/\d{4}/) || [new Date().getFullYear()])[0]);
+      return new Date(m[3] ? Number(m[3]) : (ay >= 7 ? donem : donem + 1), ay, Number(m[1]));
+    }
+    const GUNCEL_GUN = 45; // bu kadar günden eski duyurular "Geçmiş Duyurular"a iner
+
     let gosterilenDuyurular = [];
-    function renderCards(duyurular) {
-      const c = document.getElementById('duyuruContainer');
-      if (!c) return;
-      gosterilenDuyurular = duyurular;
-      c.innerHTML = duyurular.map((item, i) => {
-        const resim = item.resim || '';
-        const kucuk = resim ? gorselYolu('kucuk', resim) : 'buyuk/anasayfa.webp';
-        const asil = resim ? encodeURI(resim) : '';
-        return `
+    function duyuruKarti(item, i) {
+      const resim = item.resim || '';
+      const kucuk = resim ? gorselYolu('kucuk', resim) : 'logo.jpg';
+      return `
           <article class="duyuru">
             <button type="button" class="duyuru-gorsel" onclick="afisAc(${i})" aria-label="${esc(item.baslik)} afişini büyüt">
-              <img src="${kucuk}" data-asil="${asil}" alt="${esc(item.baslik)}" loading="lazy" decoding="async" onerror="gorselHata(this)" />
+              <img src="${kucuk}" data-asil="${resim ? encodeURI(resim) : ''}" alt="" loading="lazy" decoding="async" onerror="gorselHata(this)" />
               <span class="buyut-etiket"><i data-lucide="maximize-2" class="ikon-k"></i>Büyüt</span>
             </button>
             <div class="duyuru-govde">
@@ -571,9 +647,22 @@
               <div class="duyuru-dugmeler">${butonlar(item)}</div>
             </div>
           </article>`;
-      }).join('');
+    }
+    function renderCards(duyurular) {
+      // En yeni tarih önce; tarihsiz olanlar ("Aktif Kayıt" gibi) sonda
+      const sirali = duyurular.map((d, n) => ({ d, n, t: tarihOku(d.tarih_saat) }))
+        .sort((a, b) => (b.t ? b.t.getTime() : 0) - (a.t ? a.t.getTime() : 0) || a.n - b.n);
+      gosterilenDuyurular = sirali.map(x => x.d);
+      const sinir = Date.now() - GUNCEL_GUN * 864e5;
+      const kartlar = sirali.map((x, i) => ({ html: duyuruKarti(x.d, i), guncel: !x.t || x.t.getTime() >= sinir }));
+      const guncel = kartlar.filter(k => k.guncel), gecmis = kartlar.filter(k => !k.guncel);
+      const yaz = (id, l) => { document.getElementById(id).innerHTML = l.map(k => k.html).join(''); };
+      yaz('sonDuyurular', kartlar.slice(0, 3));
+      yaz('guncelDuyurular', guncel);
+      yaz('gecmisDuyurular', gecmis);
+      if (!guncel.length) document.getElementById('guncelDuyurular').innerHTML = '<p class="bos">Şu anda yeni duyuru yok.</p>';
+      document.getElementById('gecmisBolum').hidden = !gecmis.length;
       ikonlariCiz();
-      startAutoScroll();
     }
 
     async function loadDuyurular() {
@@ -585,34 +674,6 @@
         }
       } catch (e) { console.log('JSON yüklenemedi, hazır liste gösteriliyor.'); }
       renderCards(anaDuyurular);
-    }
-
-    // Otomatik kaydırma (duraklat düğmesi ve "hareketi azalt" ayarına uyar)
-    let autoScrollTimer = null, isPaused = false, autoPos = 0, userPaused = false;
-    try { userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    function startAutoScroll() {
-      const c = document.getElementById('duyuruContainer');
-      if (!c) return;
-      if (autoScrollTimer) clearInterval(autoScrollTimer);
-      autoScrollTimer = setInterval(() => {
-        if (isPaused || document.hidden) return;
-        if (c.scrollLeft + c.clientWidth >= c.scrollWidth - 2) { c.scrollLeft = 0; autoPos = 0; }
-        else {
-          if (Math.abs(c.scrollLeft - autoPos) > 2) autoPos = c.scrollLeft;
-          autoPos += 1; c.scrollLeft = autoPos;
-        }
-      }, 30);
-    }
-    function stopAutoScroll() { isPaused = true; }
-    function resumeAutoScroll() { if (!userPaused && !gorAcik()) isPaused = false; }
-    function toggleAutoScroll() { userPaused = !userPaused; isPaused = userPaused; updatePauseButton(); }
-    function updatePauseButton() {
-      const b = document.getElementById('duraklatBtn');
-      if (!b) return;
-      b.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-      b.setAttribute('aria-label', userPaused ? 'Kaydırmayı başlat' : 'Kaydırmayı duraklat');
-      b.innerHTML = `<i data-lucide="${userPaused ? 'play' : 'pause'}" class="ikon-k"></i>`;
-      ikonlariCiz();
     }
 
     // ---------- Büyük görünüm (afiş, rehber galerisi) ----------
@@ -636,14 +697,12 @@
       gorGoster(liste[sira]);
       g.classList.add('acik');
       document.body.style.overflow = 'hidden';
-      isPaused = true;
       ikonlariCiz();
       document.getElementById('gorKapatBtn').focus();
     }
     function gorKapat() {
       document.getElementById('goruntuleyici').classList.remove('acik');
       document.body.style.overflow = '';
-      if (!userPaused) isPaused = false;
     }
     function gorKaydir(adim) {
       if (galeri.length < 2) return;
@@ -658,7 +717,7 @@
     });
     function afisAc(i) {
       const liste = gosterilenDuyurular.map(d => ({
-        src: d.resim ? gorselYolu('buyuk', d.resim) : 'buyuk/anasayfa.webp',
+        src: d.resim ? gorselYolu('buyuk', d.resim) : 'logo.jpg',
         asil: d.resim ? encodeURI(d.resim) : '',
         baslik: d.baslik, aciklama: [d.tarih_saat, d.aciklama].filter(Boolean).join(' — '),
         dugmeler: butonlar(d), yan: true
@@ -718,26 +777,14 @@
 
     // ---------- Başlat ----------
     document.addEventListener('DOMContentLoaded', () => {
-      const ilk = location.hash.slice(1);
-      if (SEKMELER.includes(ilk)) showTab(ilk, false);
+      if (location.hash) adreseGit(decodeURIComponent(location.hash.slice(1)));
       galeriCiz('testGaleri', testRehberleri, 'Performans testi öğrenci görsel rehberi.');
       galeriCiz('bransGaleri', bransRehberleri, 'Branş öğrenci görsel rehberi: saha ölçüleri, temel kurallar, teknik ve taktikler.');
       ikonlariCiz();
       initCounter();
-      isPaused = userPaused;
-      updatePauseButton();
       loadDuyurular();
-      const c = document.getElementById('duyuruContainer');
-      if (c) {
-        c.addEventListener('mouseenter', stopAutoScroll);
-        c.addEventListener('mouseleave', resumeAutoScroll);
-        c.addEventListener('focusin', stopAutoScroll);
-        c.addEventListener('focusout', resumeAutoScroll);
-        c.addEventListener('touchstart', stopAutoScroll, { passive: true });
-        c.addEventListener('touchend', () => setTimeout(resumeAutoScroll, 2500), { passive: true });
-      }
     });
-    window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (SEKMELER.includes(h)) showTab(h); });
+    window.addEventListener('popstate', () => adreseGit(decodeURIComponent(location.hash.slice(1))));
   </script>
 </body>
 </html>
