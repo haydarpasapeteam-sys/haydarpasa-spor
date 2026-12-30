@@ -52,7 +52,13 @@
     .ara-baslik { margin: 34px 0 14px; }
     .ara-baslik h3 { font-size: 20px; }
     .dar { max-width: 860px; }
-    .tablo-kutu { height: 380px; min-height: 0; }
+    .tablo-kutu { height: 340px; min-height: 0; }
+    .tablo-ac { display: block; max-width: 860px; }
+    .tablo-ac summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 18px; font-weight: 800; font-size: 15px; cursor: pointer; list-style: none; }
+    .tablo-ac summary::-webkit-details-marker { display: none; }
+    .tablo-ac summary .ikon { color: var(--kirmizi); }
+    .tablo-ac summary .ok { margin-left: auto; transition: transform .2s; }
+    .tablo-ac[open] summary .ok { transform: rotate(180deg); }
     .duyuru-izgara { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
     .duyuru-izgara .duyuru { width: auto; }
     @media (min-width: 860px) { .duyuru-izgara.uc { grid-template-columns: repeat(3, 1fr); } }
@@ -173,13 +179,14 @@
             <div>
               <span class="ust-yazi">Turnuva tamamlandı</span>
               <h2 id="sonuc-baslik">Geleneksel All Star Voleybol Turnuvası — Fikstür ve Sonuçlar</h2>
-              <p>89–93. Dönem maç programı ve skorlar. Tablonun tamamını görmek için tam ekran açabilirsiniz.</p>
+              <p>89–93. Dönem maç programı ve skorlar. Tabloyu görmek için aşağıdaki satıra dokunun.</p>
             </div>
             <a href="https://docs.google.com/spreadsheets/d/1Vb1rNuEPVsCMdGh08lOxLfPwMLx8DNQKZFZzAs5qP5Y/edit?usp=sharing" target="_blank" rel="noopener" class="dugme dugme-kirmizi"><i data-lucide="external-link" class="ikon-k"></i>Tabloyu Tam Ekran Aç</a>
           </div>
-          <div class="gomulu">
+          <details class="gomulu tablo-ac">
+            <summary><i data-lucide="table-2" class="ikon"></i><span>Puan durumu ve maç sonuçları</span><i data-lucide="chevron-down" class="ikon ok"></i></summary>
             <div class="tablo-kutu"><iframe title="Turnuva fikstürü ve sonuçları" loading="lazy" src="https://docs.google.com/spreadsheets/d/1Vb1rNuEPVsCMdGh08lOxLfPwMLx8DNQKZFZzAs5qP5Y/preview" allowfullscreen></iframe></div>
-          </div>
+          </details>
         </section>
       </div>
 
